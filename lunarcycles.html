@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avon Park, FL - Lunar & Celestial Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+  <div class="container">
+    <header>
+      <h1>Lunar & Celestial Tracker</h1>
+      <p class="location">Avon Park, Florida &mdash; 27.60&deg;N, 81.51&deg;W</p>
+      <p class="subtitle" id="current-date"></p>
+    </header>
+
+    <!-- Sun & Twilight -->
+    <section class="sun-section">
+      <h2>Today's Sun & Twilight</h2>
+      <div class="sun-grid">
+        <div class="sun-card">
+          <div class="sun-icon">&#x1F305;</div>
+          <div class="sun-label">Sunrise</div>
+          <div class="sun-value" id="sunrise">--</div>
+        </div>
+        <div class="sun-card">
+          <div class="sun-icon">&#x1F307;</div>
+          <div class="sun-label">Sunset</div>
+          <div class="sun-value" id="sunset">--</div>
+        </div>
+        <div class="sun-card">
+          <div class="sun-icon">&#x1F303;</div>
+          <div class="sun-label">Astro. Twilight</div>
+          <div class="sun-value" id="astro-twilight">--</div>
+        </div>
+        <div class="sun-card">
+          <div class="sun-icon">&#x23F3;</div>
+          <div class="sun-label">Daylight</div>
+          <div class="sun-value" id="daylight">--</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Moon hero -->
+    <section class="moon-hero">
+      <div class="moon-visual">
+        <canvas id="moon-canvas" width="220" height="220"></canvas>
+      </div>
+      <div class="moon-info">
+        <h2 id="phase-name">Loading...</h2>
+        <div class="moon-stats">
+          <div class="stat">
+            <span class="stat-label">Illumination</span>
+            <span class="stat-value" id="illumination">--</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Moon Age</span>
+            <span class="stat-value" id="moon-age">--</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Distance</span>
+            <span class="stat-value" id="moon-distance">--</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Zodiac Sign</span>
+            <span class="stat-value" id="moon-zodiac">--</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Moonrise / Moonset / Position -->
+    <section class="moon-local">
+      <h2>Moon Over Avon Park Tonight</h2>
+      <div class="moon-local-grid">
+        <div class="moon-local-card">
+          <div class="ml-icon">&#x1F319;</div>
+          <div class="ml-label">Moonrise</div>
+          <div class="ml-value" id="moonrise">--</div>
+          <div class="ml-sub" id="moonrise-dir">--</div>
+        </div>
+        <div class="moon-local-card">
+          <div class="ml-icon">&#x1F311;</div>
+          <div class="ml-label">Moonset</div>
+          <div class="ml-value" id="moonset">--</div>
+          <div class="ml-sub" id="moonset-dir">--</div>
+        </div>
+        <div class="moon-local-card">
+          <div class="ml-icon">&#x1F4CD;</div>
+          <div class="ml-label">Current Altitude</div>
+          <div class="ml-value" id="moon-altitude">--</div>
+          <div class="ml-sub" id="moon-above">--</div>
+        </div>
+        <div class="moon-local-card">
+          <div class="ml-icon">&#x1F9ED;</div>
+          <div class="ml-label">Current Azimuth</div>
+          <div class="ml-value" id="moon-azimuth">--</div>
+          <div class="ml-sub" id="moon-compass">--</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Phases -->
+    <section class="upcoming-phases">
+      <h2>Upcoming Moon Phases</h2>
+      <div class="phases-grid" id="phases-grid"></div>
+    </section>
+
+    <!-- Celestial Events -->
+    <section class="celestial-events">
+      <h2>Upcoming Celestial Events</h2>
+      <p class="section-note">Visibility notes for Avon Park, FL</p>
+      <div class="events-list" id="events-list"></div>
+    </section>
+
+    <!-- Planet Visibility -->
+    <section class="planet-visibility">
+      <h2>Planet Visibility Tonight</h2>
+      <p class="section-note">From Avon Park &mdash; look for these after sunset</p>
+      <div class="planets-grid" id="planets-grid"></div>
+    </section>
+
+    <!-- Local Viewing Tips -->
+    <section class="viewing-tips">
+      <h2>Stargazing Near Avon Park</h2>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="tip-icon">&#x1F30C;</div>
+          <h3>Light Pollution</h3>
+          <p>Avon Park sits in a Bortle 4-5 zone. Rural areas south toward Lake Istokpoga and east toward the Kissimmee Prairie offer darker Bortle 3 skies.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">&#x1F3DE;&#xFE0F;</div>
+          <h3>Best Nearby Spot</h3>
+          <p>Kissimmee Prairie Preserve State Park (~30 min east) is one of the darkest spots in Florida &mdash; ideal for meteor showers and deep-sky objects.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">&#x1F321;&#xFE0F;</div>
+          <h3>Weather</h3>
+          <p>Central FL humidity can cause haze. Best seeing is during dry, cool winter nights (Nov&ndash;Mar). Summer thunderstorms often clear by 10 PM.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Calculations are approximate. All times in Eastern Time for Avon Park, FL (27.60&deg;N, 81.51&deg;W).</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
